@@ -3,16 +3,1424 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pegas y Pololos — Empleos y Pololos con Pago Garantizado para Estudiantes</title>
+    <title>Pegas y Pololos — Empleos y Pololos con Pago Garantizado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --cosmos: #003049;
+        --cosmos-dark: #001f30;
+        --crimson: #c1121f;
+        --gochujang: #780000;
+        --bluemarble: #669bbc;
+        --cream: #fdf0d5;
+        --white: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--cream);
+        color: var(--cosmos);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select, textarea {
+        font-family: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .container {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Top Demo Bar */
+      .demo-bar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: var(--cosmos-dark);
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+      .demo-bar-inner {
+        max-width: 1220px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .demo-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .demo-label {
+        color: var(--bluemarble);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-right: 4px;
+      }
+      .demo-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.15s;
+      }
+      .demo-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .demo-btn.active {
+        background: var(--bluemarble);
+        color: var(--cosmos);
+      }
+      .badge-count {
+        background: var(--crimson);
+        color: #fff;
+        border-radius: 999px;
+        padding: 1px 6px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .view-switch {
+        display: inline-flex;
+        align-items: center;
+        background: var(--cosmos);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 2px;
+        gap: 2px;
+      }
+      .view-switch-btn {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .view-switch-btn.active-web {
+        background: #fff;
+        color: var(--cosmos);
+      }
+      .view-switch-btn.active-mobile {
+        background: var(--crimson);
+        color: #fff;
+      }
+
+      /* Mobile Frame */
+      .mobile-stage {
+        padding: 24px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0, 48, 73, 0.08);
+        min-height: calc(100vh - 46px);
+      }
+      .phone-frame {
+        width: 390px;
+        max-width: 100%;
+        border-radius: 42px;
+        border: 10px solid var(--cosmos-dark);
+        background: var(--cream);
+        box-shadow: 0 24px 60px rgba(0, 31, 48, 0.3);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .phone-status {
+        background: var(--cosmos);
+        color: #fff;
+        padding: 10px 22px 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 600;
+        position: relative;
+      }
+      .phone-notch {
+        width: 96px;
+        height: 18px;
+        background: var(--cosmos-dark);
+        border-radius: 999px;
+        position: absolute;
+        left: 50%;
+        top: 6px;
+        transform: translateX(-50%);
+      }
+      .phone-viewport {
+        height: 730px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: var(--cosmos);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      }
+      .navbar-inner {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
+        white-space: nowrap;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--crimson);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .nav-search {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 7px 12px;
+        color: #fff;
+        font-size: 13px;
+        width: 220px;
+      }
+      .nav-search::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        height: 100%;
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+        font-weight: 500;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+      }
+      .nav-link.active {
+        color: #fff;
+        font-weight: 700;
+        border-bottom-color: var(--crimson);
+      }
+      .btn-cta {
+        background: var(--crimson);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 9px 15px;
+        border-radius: 10px;
+        transition: background 0.15s;
+        white-space: nowrap;
+      }
+      .btn-cta:hover {
+        background: var(--gochujang);
+      }
+      .btn-primary {
+        background: var(--cosmos);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 9px 15px;
+        border-radius: 10px;
+      }
+      .btn-outline {
+        background: #fff;
+        color: var(--cosmos);
+        border: 1px solid rgba(0, 48, 73, 0.25);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: 10px;
+      }
+
+      /* Cards & Layout */
+      .page-wrap {
+        padding: 26px 20px;
+        max-width: 1220px;
+        margin: 0 auto;
+        width: 100%;
+        flex: 1;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(102, 155, 188, 0.2);
+        color: var(--cosmos);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid rgba(0, 48, 73, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 48, 73, 0.04);
+      }
+      .grid-feed {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .grid-employer {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 24px;
+        align-items: start;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0 20px;
+        border-bottom: 1px solid rgba(0, 48, 73, 0.1);
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #fff;
+        color: rgba(0, 48, 73, 0.75);
+        border: 1px solid rgba(0, 48, 73, 0.12);
+      }
+      .tab-btn.active {
+        background: var(--cosmos);
+        color: #fff;
+        border-color: var(--cosmos);
+      }
+      .sponsor-banner {
+        background: linear-gradient(135deg, #003049 0%, #0b4666 100%);
+        color: #fff;
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .job-card {
+        background: #fff;
+        border: 1px solid rgba(0, 48, 73, 0.1);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 6px rgba(0, 48, 73, 0.03);
+      }
+      .job-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .input {
+        width: 100%;
+        border: 1px solid rgba(0, 48, 73, 0.22);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 14px;
+        color: var(--cosmos);
+        background: #fff;
+      }
+      .upload-box {
+        border: 2px dashed rgba(0, 48, 73, 0.22);
+        border-radius: 14px;
+        padding: 16px;
+        text-align: left;
+        background: rgba(253, 240, 213, 0.35);
+        width: 100%;
+      }
+      .upload-box.done {
+        border-color: var(--bluemarble);
+        background: rgba(102, 155, 188, 0.14);
+      }
+
+      /* Mobile Bottom Nav */
+      .mobile-nav {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid rgba(0, 48, 73, 0.12);
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 4px;
+        z-index: 30;
+      }
+      .mobile-nav-btn {
+        font-size: 10px;
+        font-weight: 700;
+        color: rgba(0, 48, 73, 0.65);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .mobile-nav-btn.active {
+        color: var(--crimson);
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 48, 73, 0.65);
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 18px;
+        max-width: 460px;
+        width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 90;
+        background: var(--cosmos);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(102, 155, 188, 0.4);
+      }
+      .footer {
+        border-top: 1px solid rgba(0, 48, 73, 0.1);
+        padding: 18px 20px;
+        text-align: center;
+        font-size: 12px;
+        color: rgba(0, 48, 73, 0.7);
+        margin-top: 24px;
+      }
+
+      /* Responsive overrides */
+      @media (max-width: 900px) {
+        .grid-feed, .grid-employer {
+          grid-template-columns: 1fr;
+        }
+        .nav-links, .nav-search {
+          display: none;
+        }
+        .job-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      .is-mobile .grid-feed,
+      .is-mobile .grid-employer {
+        grid-template-columns: 1fr;
+      }
+      .is-mobile .nav-links,
+      .is-mobile .nav-search {
+        display: none;
+      }
+      .is-mobile .job-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .is-mobile .page-wrap {
+        padding: 14px;
+      }
+    </style>
   </head>
-  <body class="bg-[#FDF0D5] text-[#003049] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = 'pegas_pololos_vanilla_v1';
+
+        const CATEGORIES = ['Garzón', 'Picker', 'Bodega', 'Eventos', 'Comida Rápida'];
+        const SCHEDULES = ['Part-time', 'Fines de semana', 'Compatible con clases'];
+        const REGIONS = ['Todas las regiones', 'Región Metropolitana', 'Valparaíso', 'Biobío'];
+
+        const INITIAL_JOBS = [
+          {
+            id: 'job-1',
+            type: 'pololo',
+            category: 'Garzón',
+            title: 'Garzón para Evento Corporativo',
+            employer: 'Banquetería Santiago Centro',
+            rating: 4.9,
+            location: 'Las Condes, Región Metropolitana',
+            region: 'Región Metropolitana',
+            schedule: 'Fines de semana',
+            pay: 45000,
+            payLabel: 'Pago por jornada',
+            postedAt: 'Hace 2 horas',
+            guaranteed: true,
+            description: 'Apoyo en servicio de cóctel y cena para evento empresarial en Las Condes. Incluye colación y uniforme.',
+          },
+          {
+            id: 'job-2',
+            type: 'pololo',
+            category: 'Picker',
+            title: 'Picker Supermercado Fin de Semana',
+            employer: 'Logística Express Viña',
+            rating: 4.8,
+            location: 'Viña del Mar, Valparaíso',
+            region: 'Valparaíso',
+            schedule: 'Fines de semana',
+            pay: 38000,
+            payLabel: 'Pago por jornada',
+            postedAt: 'Hace 4 horas',
+            guaranteed: true,
+            description: 'Armado de pedidos online en sala de supermercado. Ideal para estudiantes con disponibilidad sábado y domingo.',
+          },
+          {
+            id: 'job-3',
+            type: 'pololo',
+            category: 'Bodega',
+            title: 'Asistente de Bodega Part-Time',
+            employer: 'E-Commerce Andes SpA',
+            rating: 4.7,
+            location: 'Ñuñoa, Región Metropolitana',
+            region: 'Región Metropolitana',
+            schedule: 'Part-time',
+            pay: 40000,
+            payLabel: 'Pago por jornada',
+            postedAt: 'Hace 6 horas',
+            guaranteed: true,
+            description: 'Etiquetado, inventario y despacho de paquetes livianos en bodega climatizada cerca de Metro Ñuble.',
+          },
+          {
+            id: 'job-4',
+            type: 'pega',
+            category: 'Eventos',
+            title: 'Acreditador Feria Universitaria',
+            employer: 'Productora Sur Eventos',
+            rating: 5.0,
+            location: 'Concepción, Biobío',
+            region: 'Biobío',
+            schedule: 'Compatible con clases',
+            pay: 35000,
+            payLabel: 'Pago por jornada',
+            postedAt: 'Ayer',
+            guaranteed: true,
+            description: 'Recepción de asistentes y entrega de credenciales en centro de eventos. Turnos flexibles de mañana o tarde.',
+          },
+          {
+            id: 'job-5',
+            type: 'pega',
+            category: 'Comida Rápida',
+            title: 'Barista y Caja Turno Tarde',
+            employer: 'Café Barrio Italia',
+            rating: 4.6,
+            location: 'Providencia, Región Metropolitana',
+            region: 'Región Metropolitana',
+            schedule: 'Compatible con clases',
+            pay: 32000,
+            payLabel: 'Pago por jornada',
+            postedAt: 'Ayer',
+            guaranteed: true,
+            description: 'Atención en barra y caja en cafetería de especialidad. Capacitación pagada y horario adaptable.',
+          },
+          {
+            id: 'job-6',
+            type: 'pega',
+            category: 'Comida Rápida',
+            title: 'Operario Tienda (Sin Experiencia)',
+            employer: 'Burger & Fries Chile',
+            rating: 4.5,
+            location: 'Santiago Centro, RM',
+            region: 'Región Metropolitana',
+            schedule: 'Part-time',
+            pay: 280000,
+            payLabel: 'Sueldo líquido mensual',
+            postedAt: 'Hace 2 días',
+            guaranteed: false,
+            description: 'No necesitas experiencia previa. Contrato part-time 20 hrs compatible con ramos universitarios.',
+          },
+        ];
+
+        const INITIAL_APPLICANTS = [
+          {
+            id: 'stu-1',
+            name: 'Mateo Silva',
+            university: 'Universidad de Chile',
+            rating: 5.0,
+            reviewsCount: 24,
+            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
+          },
+          {
+            id: 'stu-2',
+            name: 'Valentina Rojas',
+            university: 'Pontificia Universidad Católica',
+            rating: 5.0,
+            reviewsCount: 18,
+            avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80',
+          },
+          {
+            id: 'stu-3',
+            name: 'Sebastián Muñoz',
+            university: 'Universidad Técnica Federico Santa María',
+            rating: 4.9,
+            reviewsCount: 12,
+            avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
+          },
+        ];
+
+        const INITIAL_POLOLOS = [
+          {
+            id: 'emp-1',
+            title: 'Garzón para evento',
+            description: 'Apoyo en servicio de cóctel y atención de mesas para evento corporativo en terraza.',
+            dateLabel: 'Sáb 18 de Mayo',
+            timeRange: '19:00 - 01:00 hrs',
+            location: 'Providencia, RM',
+            pay: 40000,
+            postedAt: 'Publicado hace 2 horas',
+            escrowStatus: 'pending',
+            selectedApplicantId: 'stu-1',
+          },
+        ];
+
+        const INITIAL_ADMIN = [
+          {
+            id: 'ver-101',
+            name: 'Camila Fernández',
+            rut: '20.458.123-1',
+            age: 23,
+            university: 'Universidad de Santiago de Chile (USACH)',
+            career: 'Ingeniería Industrial',
+            docs: 'Certificado_USACH.pdf, Carnet.jpg, Selfie OK, CV.pdf',
+            status: 'pending',
+          },
+          {
+            id: 'ver-102',
+            name: 'Tomás Valenzuela',
+            rut: '21.334.890-5',
+            age: 22,
+            university: 'Duoc UC — Sede Antonio Varas',
+            career: 'Técnico en Logística',
+            docs: 'Certificado_Duoc.pdf, Carnet.png, Selfie OK, CV.pdf',
+            status: 'pending',
+          },
+        ];
+
+        function defaultState() {
+          return {
+            role: 'student',
+            studentTab: 'pega',
+            viewMode: 'web',
+            jobs: INITIAL_JOBS,
+            appliedJobIds: [],
+            applicants: INITIAL_APPLICANTS,
+            employerPololos: INITIAL_POLOLOS,
+            adminSubmissions: INITIAL_ADMIN,
+            filters: { schedules: [], categories: [], region: 'Todas las regiones', search: '' },
+            verifyForm: {
+              name: 'Sofía Contreras',
+              rut: '20.458.123-1',
+              birthDate: '2003-05-14',
+              career: 'Ingeniería Civil en Computación',
+              university: 'Universidad de Chile',
+              cert: '',
+              idDoc: '',
+              selfie: false,
+              cv: '',
+              error: '',
+              sent: false,
+            },
+            publishModal: false,
+            ratingModal: false,
+            ratingStars: 5,
+            toast: '',
+          };
+        }
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+          } catch (e) {}
+          return defaultState();
+        }
+
+        let state = loadState();
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function formatCLP(n) {
+          return '$' + (Number(n) || 0).toLocaleString('es-CL') + ' CLP';
+        }
+
+        function cleanRut(r) {
+          return String(r || '').replace(/[^0-9kK]/g, '').toUpperCase();
+        }
+
+        function formatRut(r) {
+          const c = cleanRut(r);
+          if (c.length <= 1) return c;
+          return c.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + c.slice(-1);
+        }
+
+        function validateRut(r) {
+          const c = cleanRut(r);
+          if (c.length < 8 || c.length > 9) return false;
+          const body = c.slice(0, -1);
+          const dv = c.slice(-1);
+          if (!/^\d+$/.test(body)) return false;
+          let sum = 0, mult = 2;
+          for (let i = body.length - 1; i >= 0; i--) {
+            sum += parseInt(body[i], 10) * mult;
+            mult = mult === 7 ? 2 : mult + 1;
+          }
+          const rem = 11 - (sum % 11);
+          const exp = rem === 11 ? '0' : rem === 10 ? 'K' : String(rem);
+          return dv === exp;
+        }
+
+        function calcAge(dateStr) {
+          if (!dateStr) return null;
+          const b = new Date(dateStr + 'T00:00:00');
+          if (isNaN(b.getTime())) return null;
+          const t = new Date();
+          let age = t.getFullYear() - b.getFullYear();
+          const m = t.getMonth() - b.getMonth();
+          if (m < 0 || (m === 0 && t.getDate() < b.getDate())) age--;
+          return age;
+        }
+
+        function showToast(msg) {
+          state.toast = msg;
+          render();
+          setTimeout(() => {
+            state.toast = '';
+            render();
+          }, 3000);
+        }
+
+        function esc(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderStudentFeed() {
+          const f = state.filters;
+          const q = (f.search || '').trim().toLowerCase();
+          const list = state.jobs.filter((j) => {
+            if (state.studentTab === 'pololo' && (!j.guaranteed || j.type !== 'pololo')) return false;
+            if (q && !(j.title + ' ' + j.employer + ' ' + j.category + ' ' + j.location).toLowerCase().includes(q)) return false;
+            if (f.schedules.length > 0 && !f.schedules.includes(j.schedule)) return false;
+            if (f.categories.length > 0 && !f.categories.includes(j.category)) return false;
+            if (f.region !== 'Todas las regiones' && j.region !== f.region) return false;
+            return true;
+          });
+
+          const sponsorHtml = state.studentTab === 'pega' ? `
+            <div class="sponsor-banner">
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,0.16);display:inline-block;padding:2px 8px;border-radius:999px;margin-bottom:4px;">✨ Espacio Patrocinado • Beneficio Estudiantil</div>
+                <div style="font-weight:700;font-size:15px;">CuentaRUT Universitaria: Recibe tus pagos sin costo de mantención</div>
+                <div style="font-size:12px;opacity:0.85;">Retira tus ganancias de Pegas y Pololos al instante.</div>
+              </div>
+              <button class="btn-outline" style="background:#669BBC;border:none;" onclick="alert('Beneficio estudiantil demo')">Ver Convenio</button>
+            </div>` : '';
+
+          const cardsHtml = list.length === 0
+            ? `<div class="card" style="text-align:center;padding:36px;"><strong>No encontramos oportunidades con esos filtros</strong><br><button class="btn-primary" style="margin-top:12px;" data-action="clear-filters">Limpiar filtros</button></div>`
+            : list.map((j) => {
+                const applied = state.appliedJobIds.includes(j.id);
+                return `
+                  <article class="job-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="pill">${esc(j.category)}</span>
+                        ${j.guaranteed ? `<span class="pill" style="border:1px solid rgba(102,155,188,0.4);">🛡️ Pago Garantizado</span>` : ''}
+                      </div>
+                      <span style="font-size:12px;opacity:0.6;">${esc(j.postedAt)}</span>
+                    </div>
+                    <div class="job-row">
+                      <div style="flex:1;">
+                        <h2 style="font-size:17px;font-weight:700;">${esc(j.title)}</h2>
+                        <div style="font-size:13px;font-weight:600;margin:3px 0;">${esc(j.employer)} • <span style="color:#C1121F;">${j.rating.toFixed(1)} ★</span></div>
+                        <p style="font-size:13px;opacity:0.8;margin-bottom:8px;">${esc(j.description)}</p>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
+                          <span class="pill">📍 ${esc(j.location)}</span>
+                          <span class="pill">🕒 ${esc(j.schedule)}</span>
+                        </div>
+                      </div>
+                      <div style="text-align:right;min-width:140px;">
+                        <div style="font-size:11px;opacity:0.65;">${esc(j.payLabel)}</div>
+                        <div style="font-size:20px;font-weight:800;margin-bottom:8px;">${formatCLP(j.pay)}</div>
+                        <button class="${applied ? 'btn-outline' : 'btn-cta'}" ${applied ? 'disabled' : ''} data-action="apply" data-id="${j.id}">
+                          ${applied ? '✓ Postulado' : 'Postular'}
+                        </button>
+                      </div>
+                    </div>
+                  </article>`;
+              }).join('');
+
+          return `
+            <div class="page-wrap">
+              <div class="pill" style="margin-bottom:10px;">🛡️ Plataforma verificada para estudiantes en Chile</div>
+              <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;">Encuentra pegas y pololos flexibles</h1>
+              <p style="font-size:14px;opacity:0.78;margin-top:4px;">Postula a trabajos compatibles con tus clases y recibe tu pago protegido con Escrow.</p>
+
+              <div class="tabs">
+                <button class="tab-btn ${state.studentTab === 'pega' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pega">Buscador de Pegas</button>
+                <button class="tab-btn ${state.studentTab === 'pololo' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pololo">🛡️ Pololos con Pago Garantizado</button>
+                <button class="tab-btn" data-action="nav" data-role="student" data-tab="verify">Verificar mi Cuenta</button>
+              </div>
+
+              <div class="grid-feed">
+                <aside class="card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <strong style="font-size:14px;">Filtros</strong>
+                    <button style="font-size:12px;font-weight:700;color:var(--crimson);" data-action="clear-filters">Limpiar</button>
+                  </div>
+                  <div style="margin-bottom:16px;">
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:8px;">Horario</div>
+                    ${SCHEDULES.map((s) => `
+                      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;cursor:pointer;">
+                        <input type="checkbox" ${f.schedules.includes(s) ? 'checked' : ''} data-action="toggle-schedule" data-val="${esc(s)}" />
+                        <span>${esc(s)}</span>
+                      </label>`).join('')}
+                  </div>
+                  <div style="margin-bottom:16px;">
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:8px;">Categoría</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      ${CATEGORIES.map((c) => `
+                        <button class="pill" style="${f.categories.includes(c) ? 'background:var(--cosmos);color:#fff;' : ''}" data-action="toggle-cat" data-val="${esc(c)}">${esc(c)}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:8px;">Región</div>
+                    <select class="input" data-action="change-region">
+                      ${REGIONS.map((r) => `<option value="${esc(r)}" ${f.region === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+                    </select>
+                  </div>
+                </aside>
+
+                <div>
+                  <p style="font-size:13px;margin-bottom:12px;opacity:0.8;">Mostrando <strong>${list.length}</strong> oportunidades verificadas</p>
+                  ${sponsorHtml}
+                  ${cardsHtml}
+                </div>
+              </div>
+            </div>`;
+        }
+
+        function renderVerification() {
+          const v = state.verifyForm;
+          const rutOk = validateRut(v.rut);
+          const age = calcAge(v.birthDate);
+          const isAdult = age !== null && age >= 18;
+
+          return `
+            <div class="page-wrap" style="max-width:860px;">
+              <div style="text-align:center;margin-bottom:20px;">
+                <div class="pill" style="margin-bottom:8px;">🛡️ Onboarding Seguro • Escrow Protegido</div>
+                <h1 style="font-size:26px;font-weight:800;">Verificación de Identidad y Perfil Estudiantil</h1>
+                <p style="font-size:13px;opacity:0.75;">Valida tu RUT (Módulo 11), mayoría de edad (+18) y tus 4 documentos obligatorios.</p>
+              </div>
+
+              ${v.sent ? `
+                <div class="card" style="border:2px solid var(--bluemarble);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;">✓ Verificación enviada al Panel Admin. Puedes aprobarla ahora mismo.</strong>
+                  <button class="btn-primary" data-action="nav" data-role="admin">Ir a Panel Admin →</button>
+                </div>` : ''}
+
+              <div class="card" style="display:flex;flex-direction:column;gap:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <h2 style="font-size:16px;font-weight:700;">1. Identidad y Edad (18+)</h2>
+                  <span class="pill" style="${!isAdult ? 'background:rgba(193,18,31,0.15);color:#C1121F;' : ''}">
+                    ${isAdult ? `✓ Mayor de 18 años (${age} años)` : `⚠️ Menor de 18 años (${age ?? '-'} años)`}
+                  </span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                  <div>
+                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Nombre Completo</label>
+                    <input class="input" data-field="name" value="${esc(v.name)}" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">RUT (Módulo 11)</label>
+                    <input class="input" data-field="rut" value="${esc(v.rut)}" style="border-color:${rutOk ? '#669BBC' : '#C1121F'};" />
+                    <div style="font-size:11px;margin-top:4px;color:${rutOk ? '#003049' : '#C1121F'};font-weight:600;">
+                      ${rutOk ? '✓ RUT válido matemáticamente' : '✕ RUT inválido (verifica dígito verificador)'}
+                    </div>
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Fecha de Nacimiento</label>
+                    <input type="date" class="input" data-field="birthDate" value="${esc(v.birthDate)}" />
+                  </div>
+                </div>
+
+                ${!isAdult && age !== null ? `
+                  <div style="background:rgba(193,18,31,0.12);color:#C1121F;padding:12px;border-radius:10px;font-size:12px;font-weight:700;">
+                    ⚠️ Bloqueo de seguridad: Debes ser mayor de 18 años para registrarte y recibir pagos por Escrow.
+                  </div>` : ''}
+
+                <div>
+                  <h2 style="font-size:16px;font-weight:700;margin-bottom:10px;">2. Los 4 Requisitos Obligatorios (Haz clic para simular)</h2>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                    <button class="upload-box ${v.cert ? 'done' : ''}" data-action="sim-doc" data-doc="cert">
+                      <strong style="font-size:13px;">1. Certificado Alumno Regular (PDF)</strong>
+                      <div style="font-size:12px;opacity:0.75;margin-top:4px;">${v.cert || 'Clic para subir PDF'}</div>
+                    </button>
+                    <button class="upload-box ${v.idDoc ? 'done' : ''}" data-action="sim-doc" data-doc="idDoc">
+                      <strong style="font-size:13px;">2. Foto Carnet Vigente</strong>
+                      <div style="font-size:12px;opacity:0.75;margin-top:4px;">${v.idDoc || 'Clic para subir Cédula'}</div>
+                    </button>
+                    <button class="upload-box ${v.selfie ? 'done' : ''}" data-action="sim-doc" data-doc="selfie">
+                      <strong style="font-size:13px;">3. Selfie con Fondo Claro</strong>
+                      <div style="font-size:12px;opacity:0.75;margin-top:4px;">${v.selfie ? '✓ Selfie biométrica validada' : 'Clic para capturar selfie'}</div>
+                    </button>
+                    <button class="upload-box ${v.cv ? 'done' : ''}" data-action="sim-doc" data-doc="cv">
+                      <strong style="font-size:13px;">4. Curriculum Vitae (PDF)</strong>
+                      <div style="font-size:12px;opacity:0.75;margin-top:4px;">${v.cv || 'Clic para subir CV'}</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                  <div>
+                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Carrera</label>
+                    <input class="input" data-field="career" value="${esc(v.career)}" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Universidad / Instituto</label>
+                    <input class="input" data-field="university" value="${esc(v.university)}" />
+                  </div>
+                </div>
+
+                ${v.error ? `<div style="color:#C1121F;font-size:12px;font-weight:700;">${esc(v.error)}</div>` : ''}
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button class="${isAdult ? 'btn-cta' : 'btn-outline'}" ${!isAdult ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} data-action="submit-verify">
+                    ✓ Enviar Verificación
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        function renderEmployer() {
+          const p = state.employerPololos[0];
+          const app = state.applicants.find((a) => a.id === p.selectedApplicantId) || state.applicants[0];
+          const fee = Math.round(p.pay * 0.12);
+          const total = p.pay + fee;
+
+          let escrowBtn = '';
+          if (p.escrowStatus === 'pending') {
+            escrowBtn = `<button class="btn-cta" style="width:100%;padding:12px;" data-action="escrow-step" data-next="held">🛡️ Confirmar y Depositar en Escrow</button>`;
+          } else if (p.escrowStatus === 'held') {
+            escrowBtn = `<button class="btn-primary" style="width:100%;padding:12px;" data-action="escrow-step" data-next="completed">✓ Marcar Trabajo Completado</button>`;
+          } else if (p.escrowStatus === 'completed') {
+            escrowBtn = `<button class="btn-cta" style="width:100%;padding:12px;" data-action="escrow-step" data-next="released">★ Liberar Pago y Calificar (1-5 ★)</button>`;
+          } else {
+            escrowBtn = `
+              <div style="background:rgba(102,155,188,0.2);padding:10px;border-radius:10px;text-align:center;font-size:12px;font-weight:700;">✓ Pago de ${formatCLP(p.pay)} liberado a ${esc(app.name)}</div>
+              <button class="btn-outline" style="width:100%;margin-top:8px;" data-action="escrow-step" data-next="pending">Reiniciar Ciclo Escrow</button>`;
+          }
+
+          return `
+            <div class="page-wrap">
+              <div class="grid-employer">
+                <div style="display:flex;flex-direction:column;gap:18px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                      <h1 style="font-size:28px;font-weight:800;">Panel de Empleador</h1>
+                      <p style="font-size:13px;opacity:0.75;">Gestiona tus pololos activos y selecciona talento universitario verificado.</p>
+                    </div>
+                    <button class="btn-cta" data-action="open-publish">+ Publicar Pololo</button>
+                  </div>
+
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                      <span class="pill">• ${p.escrowStatus === 'pending' ? 'Pololo Activo' : p.escrowStatus === 'held' ? 'Pago Retenido en Escrow' : p.escrowStatus === 'completed' ? 'Trabajo Completado' : 'Pago Liberado ✓'}</span>
+                      <span style="font-size:12px;opacity:0.6;">${esc(p.postedAt)}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                      <div>
+                        <h2 style="font-size:20px;font-weight:700;">${esc(p.title)}</h2>
+                        <p style="font-size:13px;opacity:0.8;margin-top:4px;">${esc(p.description)}</p>
+                      </div>
+                      <div style="text-align:right;">
+                        <div style="font-size:22px;font-weight:800;">${formatCLP(p.pay)}</div>
+                        <div style="font-size:11px;opacity:0.65;">Pago líquido al estudiante</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,48,73,0.1);font-size:12px;">
+                      <span>📅 <strong>${esc(p.dateLabel)}</strong></span>
+                      <span>🕒 <strong>${esc(p.timeRange)}</strong></span>
+                      <span>📍 <strong>${esc(p.location)}</strong></span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;">Postulantes Verificados (${state.applicants.length})</h3>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      ${state.applicants.map((a) => {
+                        const sel = a.id === app.id;
+                        return `
+                          <div class="card" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:${sel ? '2px solid #003049' : '1px solid rgba(0,48,73,0.1)'};">
+                            <div style="display:flex;align-items:center;gap:12px;">
+                              <img src="${esc(a.avatar)}" alt="${esc(a.name)}" style="width:46px;height:46px;border-radius:999px;object-fit:cover;" />
+                              <div>
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                  <strong style="font-size:15px;">${esc(a.name)}</strong>
+                                  <span class="pill" style="font-size:11px;">✓ Alumno Regular Verificado</span>
+                                </div>
+                                <div style="font-size:12px;opacity:0.8;margin-top:2px;">🎓 ${esc(a.university)} • <strong style="color:#C1121F;">${a.rating.toFixed(1)} ★</strong> (${a.reviewsCount} reseñas)</div>
+                              </div>
+                            </div>
+                            <button class="${sel ? 'btn-primary' : 'btn-outline'}" data-action="select-app" data-id="${a.id}">${sel ? 'Seleccionado' : 'Seleccionar'}</button>
+                          </div>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="card" style="display:flex;flex-direction:column;gap:14px;">
+                  <div style="display:flex;gap:12px;align-items:flex-start;">
+                    <div style="width:40px;height:40px;border-radius:10px;background:var(--cosmos);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🛡️</div>
+                    <div>
+                      <h2 style="font-size:16px;font-weight:700;line-height:1.25;">Resumen de Pago en Custodia (Escrow)</h2>
+                      <p style="font-size:12px;opacity:0.75;margin-top:2px;">Contratación segura para <strong>${esc(app.name)}</strong></p>
+                    </div>
+                  </div>
+                  <div style="font-size:14px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;"><span>Pago al Estudiante</span><strong>${formatCLP(p.pay)}</strong></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Comisión Plataforma (12%)</span><strong>${formatCLP(fee)}</strong></div>
+                    <div style="border-top:1px solid rgba(0,48,73,0.12);padding-top:10px;display:flex;justify-content:space-between;font-size:17px;font-weight:800;">
+                      <span>Total Retenido en Escrow</span><span>${formatCLP(total)}</span>
+                    </div>
+                  </div>
+                  <div style="background:rgba(102,155,188,0.16);padding:12px;border-radius:12px;font-size:12px;">
+                    🔒 Los fondos se mantienen seguros en custodia y se liberan únicamente cuando el trabajo haya sido completado satisfactoriamente.
+                  </div>
+                  ${escrowBtn}
+                  <div style="text-align:center;font-size:11px;opacity:0.65;">💳 Pago protegido vía Webpay Plus o Transferencia</div>
+                </aside>
+              </div>
+            </div>`;
+        }
+
+        function renderAdmin() {
+          return `
+            <div class="page-wrap" style="max-width:960px;">
+              <div class="pill" style="margin-bottom:8px;">🛡️ Backoffice de Confianza</div>
+              <h1 style="font-size:26px;font-weight:800;">Panel Admin — Verificación Universitaria</h1>
+              <p style="font-size:13px;opacity:0.75;margin-bottom:18px;">Revisa RUT (Módulo 11), mayoría de edad (+18) y documentos antes de aprobar.</p>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                ${state.adminSubmissions.map((s) => `
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong style="font-size:16px;">${esc(s.name)}</strong>
+                        <span class="pill" style="${s.status === 'rejected' ? 'background:rgba(193,18,31,0.15);color:#C1121F;' : ''}">
+                          ${s.status === 'approved' ? '✓ Verificado' : s.status === 'rejected' ? '✕ Rechazado' : '⏳ Pendiente'}
+                        </span>
+                      </div>
+                      <div style="font-size:12px;opacity:0.8;margin-top:4px;">RUT: <strong>${esc(s.rut)}</strong> (Mod 11 OK) • ${s.age} años (+18) • ${esc(s.university)}</div>
+                      <div style="font-size:11px;opacity:0.65;margin-top:3px;">Documentos: ${esc(s.docs)}</div>
+                    </div>
+                    ${s.status === 'pending' ? `
+                      <div style="display:flex;gap:8px;">
+                        <button class="btn-outline" style="color:#C1121F;border-color:rgba(193,18,31,0.35);" data-action="admin-decide" data-id="${s.id}" data-status="rejected">Rechazar</button>
+                        <button class="btn-primary" data-action="admin-decide" data-id="${s.id}" data-status="approved">✓ Aprobar Alumno</button>
+                      </div>` : ''}
+                  </div>`).join('')}
+              </div>
+            </div>`;
+        }
+
+        function renderShell() {
+          const isMob = state.viewMode === 'mobile';
+          const pendingCount = state.adminSubmissions.filter((s) => s.status === 'pending').length;
+
+          let bodyHtml = '';
+          if (state.role === 'student' && state.studentTab === 'verify') bodyHtml = renderVerification();
+          else if (state.role === 'student') bodyHtml = renderStudentFeed();
+          else if (state.role === 'employer') bodyHtml = renderEmployer();
+          else bodyHtml = renderAdmin();
+
+          return `
+            <div class="${isMob ? 'is-mobile' : ''}" style="min-height:100%;display:flex;flex-direction:column;">
+              <header class="navbar">
+                <div class="navbar-inner">
+                  <button class="brand" data-action="nav" data-role="student" data-tab="pega">
+                    <span class="brand-icon">💼</span>
+                    <span>Pegas y Pololos</span>
+                  </button>
+                  <input class="nav-search" placeholder="Buscar pegas o pololos..." value="${esc(state.filters.search)}" data-action="search" />
+                  <nav class="nav-links">
+                    <button class="nav-link ${state.role === 'student' && state.studentTab === 'pega' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pega">Buscador de Pegas</button>
+                    <button class="nav-link ${state.role === 'student' && state.studentTab === 'pololo' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pololo">Pololos con Pago Garantizado</button>
+                    <button class="nav-link ${state.role === 'employer' ? 'active' : ''}" data-action="nav" data-role="employer">Soy Empleador</button>
+                    <button class="nav-link ${state.role === 'student' && state.studentTab === 'verify' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="verify">Verificar Cuenta</button>
+                  </nav>
+                  <button class="btn-cta" data-action="open-publish">+ Publicar Pololo</button>
+                </div>
+              </header>
+
+              ${bodyHtml}
+
+              <footer class="footer"><strong>Pegas y Pololos</strong> © 2025 Pegas y Pololos para Estudiantes Chile.</footer>
+
+              ${isMob ? `
+                <nav class="mobile-nav">
+                  <button class="mobile-nav-btn ${state.role === 'student' && state.studentTab === 'pega' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pega">💼<span>Pegas</span></button>
+                  <button class="mobile-nav-btn ${state.role === 'student' && state.studentTab === 'pololo' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pololo">🛡️<span>Pololos</span></button>
+                  <button class="mobile-nav-btn ${state.role === 'student' && state.studentTab === 'verify' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="verify">✓<span>Verificar</span></button>
+                  <button class="mobile-nav-btn ${state.role === 'employer' ? 'active' : ''}" data-action="nav" data-role="employer">🏢<span>Empleador</span></button>
+                  <button class="mobile-nav-btn ${state.role === 'admin' ? 'active' : ''}" data-action="nav" data-role="admin">🔒<span>Admin (${pendingCount})</span></button>
+                </nav>` : ''}
+            </div>`;
+        }
+
+        function render() {
+          const pendingCount = state.adminSubmissions.filter((s) => s.status === 'pending').length;
+          const isMob = state.viewMode === 'mobile';
+
+          const topBar = `
+            <div class="demo-bar">
+              <div class="demo-bar-inner">
+                <div class="demo-group">
+                  <span class="demo-label">Modo Demo:</span>
+                  <button class="demo-btn ${state.role === 'student' ? 'active' : ''}" data-action="nav" data-role="student" data-tab="pega">🎓 Vista Estudiante</button>
+                  <button class="demo-btn ${state.role === 'employer' ? 'active' : ''}" data-action="nav" data-role="employer">💼 Vista Empleador</button>
+                  <button class="demo-btn ${state.role === 'admin' ? 'active' : ''}" data-action="nav" data-role="admin">
+                    🛡️ Panel Admin (Verificación) ${pendingCount > 0 ? `<span class="badge-count">${pendingCount}</span>` : ''}
+                  </button>
+                </div>
+                <div class="demo-group">
+                  <div class="view-switch">
+                    <span style="font-size:11px;opacity:0.75;padding:0 6px;">Vista:</span>
+                    <button class="view-switch-btn ${!isMob ? 'active-web' : ''}" data-action="view-mode" data-mode="web">🖥️ Sitio Web</button>
+                    <button class="view-switch-btn ${isMob ? 'active-mobile' : ''}" data-action="view-mode" data-mode="mobile">📱 App Móvil</button>
+                  </div>
+                  <button class="demo-btn" data-action="reset">↺ Reiniciar</button>
+                </div>
+              </div>
+            </div>`;
+
+          const mainArea = isMob
+            ? `<div class="mobile-stage">
+                 <div class="phone-frame">
+                   <div class="phone-status"><span>09:41</span><div class="phone-notch"></div><span>5G • 100%</span></div>
+                   <div class="phone-viewport">${renderShell()}</div>
+                 </div>
+                 <div style="font-size:12px;font-weight:600;opacity:0.7;margin-top:10px;">Vista previa interactiva • App Móvil (390px)</div>
+               </div>`
+            : renderShell();
+
+          const publishModal = state.publishModal ? `
+            <div class="modal-backdrop">
+              <div class="modal-box">
+                <div style="background:var(--cosmos);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+                  <strong>Publicar Nuevo Pololo</strong>
+                  <button style="color:#fff;font-size:18px;" data-action="close-publish">✕</button>
+                </div>
+                <form id="pub-form" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+                  <input id="pub-title" class="input" required placeholder="Título del pololo (ej: Garzón para evento)" />
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <select id="pub-cat" class="input">${CATEGORIES.map((c) => `<option>${c}</option>`).join('')}</select>
+                    <input id="pub-pay" type="number" class="input" value="40000" min="5000" step="1000" />
+                  </div>
+                  <textarea id="pub-desc" class="input" rows="2" placeholder="Descripción breve del trabajo..."></textarea>
+                  <button type="submit" class="btn-cta" style="width:100%;">Publicar Pololo con Escrow</button>
+                </form>
+              </div>
+            </div>` : '';
+
+          const ratingModal = state.ratingModal ? `
+            <div class="modal-backdrop">
+              <div class="modal-box" style="padding:20px;">
+                <h3 style="font-size:17px;font-weight:700;margin-bottom:10px;">¡Pago Liberado! Calificación Mutua (1-5 ★)</h3>
+                <div style="display:flex;gap:6px;margin-bottom:16px;">
+                  ${[1, 2, 3, 4, 5].map((n) => `
+                    <button style="font-size:28px;color:${n <= state.ratingStars ? '#C1121F' : '#cbd5e1'};" data-action="set-stars" data-val="${n}">★</button>
+                  `).join('')}
+                </div>
+                <button class="btn-cta" style="width:100%;" data-action="submit-rating">Enviar Calificación (${state.ratingStars} ★)</button>
+              </div>
+            </div>` : '';
+
+          const toastHtml = state.toast ? `<div class="toast">✓ ${esc(state.toast)}</div>` : '';
+
+          document.getElementById('app').innerHTML = topBar + mainArea + publishModal + ratingModal + toastHtml;
+        }
+
+        // Delegación global de eventos
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const act = btn.dataset.action;
+
+          if (act === 'nav') {
+            state.role = btn.dataset.role;
+            if (btn.dataset.tab) state.studentTab = btn.dataset.tab;
+            saveState();
+            render();
+          } else if (act === 'view-mode') {
+            state.viewMode = btn.dataset.mode;
+            saveState();
+            render();
+          } else if (act === 'reset') {
+            localStorage.removeItem(STORAGE_KEY);
+            state = defaultState();
+            showToast('Demo reiniciada.');
+          } else if (act === 'clear-filters') {
+            state.filters = { schedules: [], categories: [], region: 'Todas las regiones', search: '' };
+            saveState();
+            render();
+          } else if (act === 'toggle-cat') {
+            const val = btn.dataset.val;
+            const arr = state.filters.categories;
+            state.filters.categories = arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
+            saveState();
+            render();
+          } else if (act === 'apply') {
+            const id = btn.dataset.id;
+            if (!state.appliedJobIds.includes(id)) {
+              state.appliedJobIds.push(id);
+              saveState();
+              showToast('¡Postulación enviada con éxito!');
+            }
+          } else if (act === 'sim-doc') {
+            const doc = btn.dataset.doc;
+            if (doc === 'cert') state.verifyForm.cert = 'Certificado_Alumno_Regular_2026.pdf';
+            if (doc === 'idDoc') state.verifyForm.idDoc = 'Foto_Carnet_Vigente.jpg';
+            if (doc === 'selfie') state.verifyForm.selfie = true;
+            if (doc === 'cv') state.verifyForm.cv = 'CV_Estudiantil_2026.pdf';
+            saveState();
+            render();
+          } else if (act === 'submit-verify') {
+            const v = state.verifyForm;
+            v.error = '';
+            if (!validateRut(v.rut)) {
+              v.error = 'RUT inválido según Módulo 11.';
+              render();
+              return;
+            }
+            const age = calcAge(v.birthDate);
+            if (age === null || age < 18) {
+              v.error = 'Debes ser mayor de 18 años.';
+              render();
+              return;
+            }
+            if (!v.cert || !v.idDoc || !v.selfie || !v.cv) {
+              v.error = 'Completa los 4 requisitos obligatorios.';
+              render();
+              return;
+            }
+            v.sent = true;
+            state.adminSubmissions.unshift({
+              id: 'ver-' + Date.now(),
+              name: v.name,
+              rut: v.rut,
+              age: age,
+              university: v.university,
+              career: v.career,
+              docs: `${v.cert}, ${v.idDoc}, Selfie OK, ${v.cv}`,
+              status: 'pending',
+            });
+            saveState();
+            showToast('Verificación enviada al Panel Admin.');
+          } else if (act === 'select-app') {
+            state.employerPololos[0].selectedApplicantId = btn.dataset.id;
+            saveState();
+            render();
+          } else if (act === 'escrow-step') {
+            const next = btn.dataset.next;
+            state.employerPololos[0].escrowStatus = next;
+            if (next === 'released') state.ratingModal = true;
+            saveState();
+            render();
+          } else if (act === 'set-stars') {
+            state.ratingStars = Number(btn.dataset.val);
+            render();
+          } else if (act === 'submit-rating') {
+            state.ratingModal = false;
+            saveState();
+            showToast(`Calificación ${state.ratingStars} ★ registrada.`);
+          } else if (act === 'admin-decide') {
+            const id = btn.dataset.id;
+            const status = btn.dataset.status;
+            const sub = state.adminSubmissions.find((s) => s.id === id);
+            if (sub) {
+              sub.status = status;
+              if (status === 'approved' && !state.applicants.some((a) => a.name === sub.name)) {
+                state.applicants.unshift({
+                  id: 'stu-' + Date.now(),
+                  name: sub.name,
+                  university: sub.university,
+                  rating: 5.0,
+                  reviewsCount: 1,
+                  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
+                });
+              }
+              saveState();
+              showToast(status === 'approved' ? 'Alumno aprobado y verificado.' : 'Solicitud rechazada.');
+            }
+          } else if (act === 'open-publish') {
+            state.publishModal = true;
+            render();
+          } else if (act === 'close-publish') {
+            state.publishModal = false;
+            render();
+          }
+        });
+
+        document.addEventListener('change', (e) => {
+          const el = e.target;
+          if (el.dataset.action === 'toggle-schedule') {
+            const val = el.dataset.val;
+            const arr = state.filters.schedules;
+            state.filters.schedules = arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
+            saveState();
+            render();
+          } else if (el.dataset.action === 'change-region') {
+            state.filters.region = el.value;
+            saveState();
+            render();
+          } else if (el.dataset.field === 'birthDate') {
+            state.verifyForm.birthDate = el.value;
+            saveState();
+            render();
+          }
+        });
+
+        document.addEventListener('input', (e) => {
+          const el = e.target;
+          if (el.dataset.action === 'search') {
+            state.filters.search = el.value;
+            saveState();
+            render();
+            const inp = document.querySelector('[data-action="search"]');
+            if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+          } else if (el.dataset.field) {
+            const f = el.dataset.field;
+            state.verifyForm[f] = f === 'rut' ? formatRut(el.value) : el.value;
+            saveState();
+            if (f === 'rut') {
+              render();
+              const inp = document.querySelector('[data-field="rut"]');
+              if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+            }
+          }
+        });
+
+        document.addEventListener('submit', (e) => {
+          if (e.target.id === 'pub-form') {
+            e.preventDefault();
+            const title = document.getElementById('pub-title').value.trim();
+            const cat = document.getElementById('pub-cat').value;
+            const pay = Math.max(5000, Number(document.getElementById('pub-pay').value) || 40000);
+            const desc = document.getElementById('pub-desc').value.trim() || 'Pololo con pago garantizado.';
+            if (!title) return;
+            state.jobs.unshift({
+              id: 'job-' + Date.now(),
+              type: 'pololo',
+              category: cat,
+              title,
+              employer: 'Tu Empresa (Empleador Demo)',
+              rating: 5.0,
+              location: 'Providencia, RM',
+              region: 'Región Metropolitana',
+              schedule: 'Fines de semana',
+              pay,
+              payLabel: 'Pago por jornada',
+              postedAt: 'Recién publicado',
+              guaranteed: true,
+              description: desc,
+            });
+            state.employerPololos.unshift({
+              id: 'emp-' + Date.now(),
+              title,
+              description: desc,
+              dateLabel: 'Sáb 25 de Mayo',
+              timeRange: '18:00 - 00:00 hrs',
+              location: 'Providencia, RM',
+              pay,
+              postedAt: 'Publicado recién',
+              escrowStatus: 'pending',
+              selectedApplicantId: state.applicants[0]?.id || 'stu-1',
+            });
+            state.publishModal = false;
+            state.role = 'employer';
+            saveState();
+            showToast(`Pololo "${title}" publicado con Escrow.`);
+          }
+        });
+
+        render();
+      })();
+    </script>
   </body>
 </html>
